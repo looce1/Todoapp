@@ -3,6 +3,7 @@ package com.example.todoapp
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
 import android.widget.TextView
 import androidx.appcompat.view.menu.MenuView
 import androidx.recyclerview.widget.RecyclerView
@@ -10,8 +11,13 @@ import androidx.recyclerview.widget.RecyclerView
 /**
  * A bridge that tells the recyclerview how to display the data we give it
  */
-class TaskitemAsapter(val list0fItems: List<String>) :
+class TaskitemAsapter(val list0fItems: List<String>, val longClickListener: OnLgClickList
     RecyclerView.Adapter<TaskItemAdapter.ViewHolder>() {
+
+        interface OnLongClickListener {
+            fun onLongClicked(position: Int)
+
+        }
 
      //Usually involves inflating a layout from XML and returnig the holder
     override fun onCreateViewHolder(parent: ViewGroup, ViewType: Int): ViewHolder {
@@ -25,15 +31,7 @@ class TaskitemAsapter(val list0fItems: List<String>) :
      // Involves populating data into the item through hholder
          override fun onBindViewHolder(holder: .ViewHolder, position: Int) {
 //Get the data model based on position
-val contact: Contact = mContacts.get(position)
-//Set item views based on  your views data model
-val textView = viewHolder.nameTextView
-textView.setText(contact.name)
-val button = viewHolder.messageButton
-button.text = if (contact.is0nline)   "Message"  else "0ffline"
-button.isEnabled = contact.is0nline
 
-   // Get the data model based on position
    val item: string = list0fItems.get(position)
 
    holder.textView.text = item
